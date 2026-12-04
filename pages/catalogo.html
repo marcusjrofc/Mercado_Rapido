@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Rápido - Catálogo</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/catalogo.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html">← Trocar mercado</a>
+    <h1 id="nome-mercado-selecionado">Nome do Mercado</h1>
+    <a href="carrinho.html">Carrinho (<span id="contador-carrinho">0</span>)</a>
+  </header>
+
+  <main>
+    <section id="filtros-catalogo">
+      <input type="text" id="input-busca-produto" placeholder="Buscar produto...">
+      <div id="categorias-container">
+        <!-- Botões de categoria (ex: Todos, Bebidas, Mercearia) -->
+      </div>
+    </section>
+
+    <section id="lista-produtos">
+      <!-- Os cards dos produtos serão inseridos aqui via JS -->
+    </section>
+  </main>
+
+  <script src="../js/dados.js"></script>
+  <script src="../js/catalogo.js"></script>
+</body>
+</html>

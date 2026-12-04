@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Rápido - Pagamento e Retirada</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/retirada.css">
+</head>
+<body>
+  <header>
+    <a href="carrinho.html">← Voltar ao carrinho</a>
+    <h1>Pagamento e Retirada</h1>
+  </header>
+
+  <main>
+    <section id="forma-pagamento">
+      <h2>Escolha como pagar</h2>
+      <!-- Opções de pagamento (Pix, Cartão) -->
+      <button id="btn-confirmar-pedido">Confirmar e Pagar</button>
+    </section>
+
+    <section id="comprovante-retirada" hidden>
+      <h2>Pedido confirmado! Retire sem fila</h2>
+      <p>Código de retirada: <strong id="codigo-pedido">---</strong></p>
+      <p id="endereco-retirada"></p>
+      <a href="../index.html">Fazer nova compra</a>
+    </section>
+  </main>
+
+  <script src="../js/dados.js"></script>
+  <script src="../js/retirada.js"></script>
+</body>
+</html>
