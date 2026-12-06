@@ -1,1 +1,175 @@
 ﻿/* Estilos da tela inicial (escolha de mercados) */
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main{
+    flex: 1;
+    max-width: 1040px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Seção de busca */
+#busca-mercado{
+    background-color: var(--cor-superficie);
+    border-radius: var(--raio-card);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: var(--sombra-card);
+}
+
+#busca-mercado h2{
+    margin:  0 0 1rem;
+    font-size: 1.5rem;
+    color: var(--cor-texto);
+}
+
+#input-busca-mercado {
+  width: 100%;
+  max-width: 540px;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  border: 1px solid #d1d5db;
+  border-radius: var(--raio-botao);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+#input-busca-mercado:focus {
+  background-color: var(--cor-superficie);
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+/* Grade de mercados */
+#lista-mercados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.card-mercado {
+  background-color: var(--cor-superficie);
+  border-radius: var(--raio-card);
+  overflow: hidden;
+  box-shadow: var(--sombra-card);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  border: 1px solid transparent;
+}
+
+.card-mercado:hover,
+.card-mercado:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border-color: var(--cor-primaria);
+  outline: none;
+}
+
+.mercado-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background-color: #e5e7eb;
+  display: block;
+}
+
+.mercado-placeholder {
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: var(--cor-primaria-escura);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.mercado-conteudo {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.mercado-conteudo h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--cor-texto);
+}
+
+.mercado-bairro,
+.mercado-info {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--cor-texto-secundario);
+}
+
+.mercado-rodape {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--cor-borda);
+  font-size: 0.9rem;
+}
+
+.mercado-tempo {
+  background-color: #dcfce7;
+  color: var(--cor-primaria-escura);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.mercado-cta {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+/* Estado vazio (nenhum mercado encontrado) */
+.mercados-vazio {
+  grid-column: 1 / -1;
+  background-color: var(--cor-superficie);
+  border-radius: var(--raio-card);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--sombra-card);
+  color: var(--cor-texto-secundario);
+}
+
+.mercados-vazio p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #busca-mercado {
+    padding: 1.5rem 1rem;
+  }
+
+  #busca-mercado h2 {
+    font-size: 1.25rem;
+  }
+}
