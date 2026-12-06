@@ -14,12 +14,15 @@
   </header>
 
   <main>
-    <section id="itens-carrinho">
+    <section id="itens-carrinho" aria-label="Itens do carrinho">
       <!-- Lista de itens adicionados será inserida aqui via JS -->
     </section>
 
-    <section id="resumo-carrinho">
-      <p>Total: <strong id="valor-total">R$ 0,00</strong></p>
+    <section id="resumo-carrinho" aria-label="Resumo do pedido">
+      <div class="resumo-total">
+        <span>Total:</span>
+        <strong id="valor-total">R$ 0,00</strong>
+      </div>
       <a href="retirada.html" id="btn-ir-pagamento">Ir para pagamento</a>
     </section>
   </main>
