@@ -4,30 +4,127 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mercado Rápido - Catálogo</title>
-  <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/catalogo.css">
 </head>
 <body>
   <header>
-    <a href="../index.html">← Trocar mercado</a>
-    <h1 id="nome-mercado-selecionado">Nome do Mercado</h1>
-    <a href="carrinho.html">Carrinho (<span id="contador-carrinho">0</span>)</a>
+    <a href="#" id="link-trocar-mercado">← Trocar mercado</a>
+
+    <div id="info-mercado">
+      <h1 id="nome-mercado-selecionado">Mercado Rápido</h1>
+      <p id="detalhes-mercado"></p>
+    </div>
+
+    <a href="#" id="link-carrinho" aria-label="Ir para o carrinho">
+      Carrinho (<span id="contador-carrinho">0</span>)
+    </a>
   </header>
 
   <main>
-    <section id="filtros-catalogo">
-      <input type="text" id="input-busca-produto" placeholder="Buscar produto...">
-      <div id="categorias-container">
-        <!-- Botões de categoria (ex: Todos, Bebidas, Mercearia) -->
+    <!-- ETAPA 1 e 2: escolher o bairro e depois o mercado -->
+    <section id="etapa-bairro" aria-label="Escolher mercado">
+      <div class="intro-bairro">
+        <h2>Onde você quer retirar?</h2>
+        <p>Escolha seu bairro para ver os mercados mais próximos.</p>
+      </div>
+
+      <div class="card-escolha">
+        <h2>Escolher o mercado mais próximo</h2>
+        <label for="select-bairro">Em qual bairro você está?</label>
+        <select id="select-bairro">
+          <!-- Bairros preenchidos via JS -->
+        </select>
+      </div>
+
+      <div id="secao-mercados" hidden>
+        <div class="cabecalho-lista">
+          <h2 id="titulo-mercados">Mercados</h2>
+          <p id="subtitulo-mercados"></p>
+        </div>
+        <div id="lista-mercados">
+          <!-- Cards dos mercados (via JS) -->
+        </div>
       </div>
     </section>
 
-    <section id="lista-produtos">
-      <!-- Os cards dos produtos serão inseridos aqui via JS -->
-    </section>
+    <!-- ETAPA 3: catálogo de produtos (aparece depois de escolher o mercado) -->
+    <div id="etapa-catalogo" hidden>
+      <section id="filtros-catalogo" aria-label="Busca e filtros">
+        <input
+          type="text"
+          id="input-busca-produto"
+          placeholder="Buscar produto..."
+          aria-label="Buscar produto"
+          autocomplete="off"
+        >
+
+        <div id="categorias-container" role="group" aria-label="Categorias">
+          <!-- Botões de categoria (ex: Todos, Bebidas, Mercearia) -->
+        </div>
+
+        <div id="barra-resultados">
+          <p id="contador-resultados" aria-live="polite"></p>
+
+          <label for="select-ordenacao" id="label-ordenacao">
+            Ordenar
+            <select id="select-ordenacao">
+              <option value="relevancia">Relevância</option>
+              <option value="menor-preco">Menor preço</option>
+              <option value="maior-preco">Maior preço</option>
+              <option value="nome">Nome (A–Z)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section id="lista-produtos" aria-label="Lista de produtos">
+        <!-- Os cards dos produtos serão inseridos aqui via JS -->
+      </section>
+
+      <!-- Estado vazio: aparece quando nenhuma busca/filtro retorna produtos -->
+      <section id="estado-vazio" hidden>
+        <h2>Nenhum produto encontrado</h2>
+        <p>Tente outro termo de busca ou escolha outra categoria.</p>
+        <button type="button" id="btn-limpar-filtros">Limpar filtros</button>
+      </section>
+    </div>
+
+    <!-- ETAPA 4: carrinho (aparece ao clicar em "Carrinho" no topo) -->
+    <div id="etapa-carrinho" hidden>
+      <!-- Carrinho sem itens -->
+      <section id="carrinho-vazio" class="carrinho-vazio" hidden>
+        <h2>Seu carrinho está vazio</h2>
+        <p>Adicione produtos para começar.</p>
+        <button type="button" id="btn-continuar-vazio" class="btn-primario btn-link">Ver produtos</button>
+      </section>
+
+      <!-- Carrinho com itens -->
+      <div id="carrinho-conteudo" class="carrinho-layout" hidden>
+        <section id="lista-carrinho" aria-label="Itens do carrinho">
+          <!-- Itens inseridos via JS -->
+        </section>
+
+        <aside class="resumo-pedido" aria-label="Resumo do pedido">
+          <h2>Resumo do pedido</h2>
+          <div class="resumo-linha"><span>Itens</span><span id="resumo-itens">0 itens</span></div>
+          <div class="resumo-linha resumo-linha--total"><span>Total</span><strong id="resumo-total">R$ 0,00</strong></div>
+          <button type="button" id="btn-finalizar" class="btn-primario">Finalizar pedido</button>
+          <button type="button" id="btn-esvaziar" class="btn-secundario">Esvaziar carrinho</button>
+        </aside>
+      </div>
+
+      <!-- Pedido finalizado -->
+      <section id="pedido-confirmado" class="carrinho-vazio" hidden>
+        <h2>Pedido realizado!</h2>
+        <p id="pedido-confirmado-texto"></p>
+        <button type="button" id="btn-novo-pedido" class="btn-primario btn-link">Fazer novo pedido</button>
+      </section>
+    </div>
   </main>
 
-  <script src="../js/dados.js"></script>
+  <!-- Aviso rápido (ex: "Arroz adicionado ao carrinho") -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
   <script src="../js/catalogo.js"></script>
 </body>
 </html>
