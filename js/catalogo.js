@@ -1,8 +1,4 @@
-﻿/* ==========================================================
-   MERCADO RÁPIDO — catalogo.js (arquivo único)
-   Dados + funções de apoio + fluxo: bairro → mercado → catálogo
-   ========================================================== */
-
+﻿
 /* ---------- Bairros ---------- */
 const BAIRROS = [
   { id: "coroa-do-meio", nome: "Coroa do Meio" },
@@ -154,26 +150,12 @@ function iniciarApp() {
     lista: $("lista-produtos"),
     vazio: $("estado-vazio"),
     limpar: $("btn-limpar-filtros"),
-    // etapa 4: carrinho
-    etapaCarrinho: $("etapa-carrinho"),
-    carrinhoVazio: $("carrinho-vazio"),
-    carrinhoConteudo: $("carrinho-conteudo"),
-    listaCarrinho: $("lista-carrinho"),
-    resumoItens: $("resumo-itens"),
-    resumoTotal: $("resumo-total"),
-    btnFinalizar: $("btn-finalizar"),
-    btnEsvaziar: $("btn-esvaziar"),
-    btnContinuarVazio: $("btn-continuar-vazio"),
-    pedidoConfirmado: $("pedido-confirmado"),
-    pedidoConfirmadoTexto: $("pedido-confirmado-texto"),
-    btnNovoPedido: $("btn-novo-pedido"),
   };
 
   const estado = { busca: "", categoria: "Todos", ordem: "relevancia" };
   let mercado = null;
   let bairro = null;
   let produtos = [];
-  let etapaAtual = "bairro";
 
   /* ---------- Utilidades ---------- */
   const normalizar = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -192,22 +174,15 @@ function iniciarApp() {
 
   /* ---------- Etapas ---------- */
   function mostrarEtapa(etapa) {
-    etapaAtual = etapa;
-    el.etapaBairro.hidden = etapa !== "bairro";
-    el.etapaCatalogo.hidden = etapa !== "catalogo";
-    el.etapaCarrinho.hidden = etapa !== "carrinho";
-    el.linkTrocar.style.visibility = etapa === "bairro" ? "hidden" : "visible";
+    const noCatalogo = etapa === "catalogo";
+    el.etapaBairro.hidden = noCatalogo;
+    el.etapaCatalogo.hidden = !noCatalogo;
+    el.linkTrocar.style.visibility = noCatalogo ? "visible" : "hidden";
 
-    if (etapa === "catalogo") {
-      el.linkTrocar.textContent = "← Trocar mercado";
+    if (noCatalogo) {
       el.nomeMercado.textContent = mercado.nome;
       el.detalhes.textContent =
         `${bairro.nome} · ${mercado.endereco} · Pronto em ~${mercado.tempoRetirada} min`;
-    } else if (etapa === "carrinho") {
-      el.linkTrocar.textContent = "← Continuar comprando";
-      el.nomeMercado.textContent = "Seu carrinho";
-      el.detalhes.textContent = "";
-      renderizarCarrinho();
     } else {
       el.nomeMercado.textContent = "Mercado Rápido";
       el.detalhes.textContent = "";
@@ -287,8 +262,7 @@ function iniciarApp() {
 
   el.linkTrocar.addEventListener("click", (e) => {
     e.preventDefault();
-    if (etapaAtual === "carrinho") irParaCompras();
-    else mostrarEtapa("bairro");
+    mostrarEtapa("bairro");
   });
 
   /* ---------- Etapa 3: catálogo ---------- */
@@ -416,118 +390,9 @@ function iniciarApp() {
     }, 1000);
   });
 
-  /* ---------- Etapa 4: carrinho ---------- */
-  function irParaCompras() {
-    mostrarEtapa(mercado ? "catalogo" : "bairro");
-  }
-
-  function renderizarCarrinho() {
-    const carrinho = lerCarrinho();
-    const mercadoCarrinho = buscarMercado(carrinho.mercadoId);
-    const produtosCarrinho = mercadoCarrinho ? produtosDoMercado(mercadoCarrinho.id) : [];
-
-    const itens = Object.entries(carrinho.itens)
-      .map(([id, qtd]) => ({ produto: produtosCarrinho.find((p) => p.id === Number(id)), qtd }))
-      .filter((i) => i.produto && i.qtd > 0);
-
-    const vazio = itens.length === 0;
-    el.pedidoConfirmado.hidden = true;
-    el.carrinhoVazio.hidden = !vazio;
-    el.carrinhoConteudo.hidden = vazio;
-    if (vazio) return;
-
-    const bairroCarrinho = buscarBairro(mercadoCarrinho.bairroId);
-    el.detalhes.textContent =
-      `${mercadoCarrinho.nome} · ${bairroCarrinho.nome} · Pronto em ~${mercadoCarrinho.tempoRetirada} min`;
-
-    el.listaCarrinho.innerHTML = itens
-      .map(({ produto: p, qtd }) => `
-        <article class="item-carrinho">
-          <div class="item-carrinho__icone" aria-hidden="true">${p.emoji}</div>
-          <div class="item-carrinho__info">
-            <h3 class="item-carrinho__nome">${p.nome}</h3>
-            <p class="item-carrinho__detalhe">${p.unidade} · ${formatarPreco(p.preco)} cada</p>
-            <div class="qtd">
-              <button type="button" data-acao="diminuir" data-id="${p.id}" aria-label="Diminuir quantidade">−</button>
-              <span>${qtd}</span>
-              <button type="button" data-acao="aumentar" data-id="${p.id}" aria-label="Aumentar quantidade">+</button>
-            </div>
-          </div>
-          <div class="item-carrinho__lado">
-            <strong class="item-carrinho__subtotal">${formatarPreco(p.preco * qtd)}</strong>
-            <button type="button" class="item-carrinho__remover" data-acao="remover" data-id="${p.id}">Remover</button>
-          </div>
-        </article>`)
-      .join("");
-
-    const totalQtd = itens.reduce((soma, i) => soma + i.qtd, 0);
-    const totalPreco = itens.reduce((soma, i) => soma + i.qtd * i.produto.preco, 0);
-    el.resumoItens.textContent = `${totalQtd} ${totalQtd === 1 ? "item" : "itens"}`;
-    el.resumoTotal.textContent = formatarPreco(Math.round(totalPreco * 100) / 100);
-  }
-
-  function alterarQuantidade(id, delta) {
-    const carrinho = lerCarrinho();
-    const nova = (carrinho.itens[id] || 0) + delta;
-    if (nova <= 0) delete carrinho.itens[id];
-    else carrinho.itens[id] = nova;
-    salvarCarrinho(carrinho);
-    atualizarContadorCarrinho();
-    renderizarCarrinho();
-  }
-
-  el.linkCarrinho.addEventListener("click", (e) => {
-    e.preventDefault();
-    mostrarEtapa("carrinho");
-  });
-
-  el.listaCarrinho.addEventListener("click", (e) => {
-    const botao = e.target.closest("[data-acao]");
-    if (!botao) return;
-    const id = botao.dataset.id;
-    if (botao.dataset.acao === "aumentar") alterarQuantidade(id, 1);
-    if (botao.dataset.acao === "diminuir") alterarQuantidade(id, -1);
-    if (botao.dataset.acao === "remover") alterarQuantidade(id, -Infinity);
-  });
-
-  el.btnEsvaziar.addEventListener("click", () => {
-    salvarCarrinho({ mercadoId: null, itens: {} });
-    atualizarContadorCarrinho();
-    renderizarCarrinho();
-    mostrarToast("Carrinho esvaziado");
-  });
-
-  el.btnFinalizar.addEventListener("click", () => {
-    const mercadoPedido = buscarMercado(lerCarrinho().mercadoId);
-    const codigo = "MR" + Math.floor(1000 + Math.random() * 9000);
-
-    el.pedidoConfirmadoTexto.textContent =
-      `Pedido ${codigo} confirmado. Retire em ${mercadoPedido.nome} em aproximadamente ${mercadoPedido.tempoRetirada} minutos.`;
-
-    salvarCarrinho({ mercadoId: null, itens: {} });
-    atualizarContadorCarrinho();
-    el.carrinhoConteudo.hidden = true;
-    el.carrinhoVazio.hidden = true;
-    el.pedidoConfirmado.hidden = false;
-    el.detalhes.textContent = "";
-    window.scrollTo({ top: 0 });
-  });
-
-  el.btnContinuarVazio.addEventListener("click", irParaCompras);
-  el.btnNovoPedido.addEventListener("click", () => mostrarEtapa("bairro"));
-
-  /* ---------- Início ----------
-     Vindo do carrinho (catalogo.html#continuar) volta direto ao catálogo;
-     caso contrário começa na escolha do bairro. */
+  /* ---------- Começa na escolha do bairro ---------- */
   atualizarContadorCarrinho();
-  const mercadoSalvo = lerMercadoSelecionado();
-  if (window.location.hash === "#continuar" && mercadoSalvo) {
-    selecionarMercado(mercadoSalvo.id);
-    history.replaceState(null, "", window.location.pathname);
-  } else {
-    mostrarEtapa("bairro");
-  }
+  mostrarEtapa("bairro");
 }
-
 
 iniciarApp();
