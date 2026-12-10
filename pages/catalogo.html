@@ -1,11 +1,13 @@
 ﻿<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mercado Rápido - Catálogo</title>
-  <link rel="stylesheet" href="../css/catalogo.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
   <header>
     <a href="#" id="link-trocar-mercado">← Trocar mercado</a>
@@ -50,13 +52,8 @@
     <!-- ETAPA 3: catálogo de produtos (aparece depois de escolher o mercado) -->
     <div id="etapa-catalogo" hidden>
       <section id="filtros-catalogo" aria-label="Busca e filtros">
-        <input
-          type="text"
-          id="input-busca-produto"
-          placeholder="Buscar produto..."
-          aria-label="Buscar produto"
-          autocomplete="off"
-        >
+        <input type="text" id="input-busca-produto" placeholder="Buscar produto..." aria-label="Buscar produto"
+          autocomplete="off">
 
         <div id="categorias-container" role="group" aria-label="Categorias">
           <!-- Botões de categoria (ex: Todos, Bebidas, Mercearia) -->
@@ -94,6 +91,8 @@
   <!-- Aviso rápido (ex: "Arroz adicionado ao carrinho") -->
   <div id="toast" role="status" aria-live="polite"></div>
 
+  <script src="../js/dados.js"></script>
   <script src="../js/catalogo.js"></script>
 </body>
+
 </html>
