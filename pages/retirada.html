@@ -3,32 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mercado Rápido - Pagamento e Retirada</title>
+  <title>Pagamento e Retirada</title>
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/retirada.css">
 </head>
 <body>
-  <header>
-    <a href="carrinho.html">← Voltar ao carrinho</a>
-    <h1>Pagamento e Retirada</h1>
+  <header class="topo">
+    <a href="carrinho.html" class="voltar" aria-label="Voltar ao carrinho">&larr;</a>
+    <h1>Pagamento e retirada</h1>
   </header>
 
-  <main>
-    <section id="forma-pagamento">
-      <h2>Escolha como pagar</h2>
-      <!-- Opções de pagamento (Pix, Cartão) -->
-      <button id="btn-confirmar-pedido">Confirmar e Pagar</button>
+  <main class="retirada">
+    <!-- Etapa 1: pagamento -->
+    <section id="etapa-pagamento">
+      <div class="card">
+        <h2>Resumo do pedido</h2>
+        <p class="mercado" id="nome-mercado"></p>
+        <ul class="lista-itens" id="lista-itens"></ul>
+        <p class="total">Total: <strong id="valor-total">R$ 0,00</strong></p>
+      </div>
+
+      <form class="card" id="form-pagamento">
+        <fieldset>
+          <legend>Forma de pagamento</legend>
+          <label class="opcao">
+            <input type="radio" name="pagamento" value="Pix">
+            <span>Pix</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="pagamento" value="Cartão de crédito">
+            <span>Cartão de crédito</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="pagamento" value="Cartão de débito">
+            <span>Cartão de débito</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="pagamento" value="Pagar na retirada">
+            <span>Pagar na retirada</span>
+          </label>
+        </fieldset>
+        <p class="erro" id="erro" role="alert"></p>
+        <button type="submit" class="botao">Confirmar pedido</button>
+      </form>
     </section>
 
-    <section id="comprovante-retirada" hidden>
-      <h2>Pedido confirmado! Retire sem fila</h2>
-      <p>Código de retirada: <strong id="codigo-pedido">---</strong></p>
-      <p id="endereco-retirada"></p>
-      <a href="../index.html">Fazer nova compra</a>
+    <!-- Etapa 2: código de retirada (aparece depois de confirmar) -->
+    <section id="etapa-codigo" class="card codigo-card" hidden>
+      <h2>Pedido confirmado!</h2>
+      <p>Mostre este código no balcão de retirada. Sem fila!</p>
+      <p class="codigo" id="codigo-retirada" aria-live="polite"></p>
+      <p class="info" id="info-pagamento"></p>
+      <a href="../index.html" class="botao">Voltar ao início</a>
     </section>
   </main>
 
-  <script src="../js/dados.js"></script>
   <script src="../js/retirada.js"></script>
 </body>
 </html>
