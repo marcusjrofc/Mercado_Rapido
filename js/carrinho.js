@@ -1,38 +1,12 @@
 ﻿/*
  * RESPONSABILIDADE: Tela do carrinho de compras
+ * Depende de: js/dados.js
  */
 
-const CHAVE_CARRINHO = 'carrinho'; // Confirme com o Sergio se a chave usada no dados.js é 'carrinho'
+const listaCarrinhoEl = document.getElementById("itens-carrinho");
+const valorTotalEl = document.getElementById("valor-total");
+const btnIrPagamento = document.getElementById("btn-ir-pagamento");
 
-const listaCarrinhoEl = document.getElementById('itens-carrinho');
-const valorTotalEl = document.getElementById('valor-total');
-const btnIrPagamento = document.getElementById('btn-ir-pagamento');
-
-// Lê o carrinho do localStorage
-function obterCarrinho() {
-  try {
-    const dados = localStorage.getItem(CHAVE_CARRINHO);
-    return dados ? JSON.parse(dados) : [];
-  } catch (erro) {
-    console.error('Erro ao ler o carrinho do localStorage:', erro);
-    return [];
-  }
-}
-
-// Salva o carrinho atualizado no localStorage
-function salvarCarrinho(carrinho) {
-  localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
-}
-
-// Formata números para o padrão brasileiro (R$ 0,00)
-function formatarMoeda(valor) {
-  return Number(valor || 0).toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
-  });
-}
-
-// Atualiza o valor total e o estado do botão de pagamento
 function atualizarResumo(carrinho) {
   const total = carrinho.reduce((acumulador, item) => {
     const preco = Number(item.preco) || 0;
@@ -43,18 +17,17 @@ function atualizarResumo(carrinho) {
   valorTotalEl.textContent = formatarMoeda(total);
 
   if (carrinho.length === 0) {
-    btnIrPagamento.classList.add('desabilitado');
-    btnIrPagamento.setAttribute('aria-disabled', 'true');
+    btnIrPagamento.classList.add("desabilitado");
+    btnIrPagamento.setAttribute("aria-disabled", "true");
   } else {
-    btnIrPagamento.classList.remove('desabilitado');
-    btnIrPagamento.removeAttribute('aria-disabled');
+    btnIrPagamento.classList.remove("desabilitado");
+    btnIrPagamento.removeAttribute("aria-disabled");
   }
 }
 
-// Renderiza todos os itens na tela
 function renderizarCarrinho() {
-  const carrinho = obterCarrinho();
-  listaCarrinhoEl.innerHTML = '';
+  const carrinho = lerCarrinho();
+  listaCarrinhoEl.innerHTML = "";
 
   if (carrinho.length === 0) {
     listaCarrinhoEl.innerHTML = `
@@ -72,14 +45,18 @@ function renderizarCarrinho() {
     const quantidade = Number(item.quantidade) || 1;
     const subtotal = preco * quantidade;
 
-    const card = document.createElement('article');
-    card.className = 'item-carrinho';
+    const visualHtml = item.imagem
+      ? `<img src="${item.imagem}" alt="${item.nome}" class="item-img">`
+      : `<div class="item-emoji" aria-hidden="true">${item.emoji || "🛒"}</div>`;
+
+    const card = document.createElement("article");
+    card.className = "item-carrinho";
 
     card.innerHTML = `
       <div class="item-info">
-        ${item.imagem ? `<img src="${item.imagem}" alt="${item.nome}" class="item-img">` : ''}
+        ${visualHtml}
         <div class="item-detalhes">
-          <h3>${item.nome || 'Produto'}</h3>
+          <h3>${item.nome || "Produto"}${item.unidade ? ` (${item.unidade})` : ""}</h3>
           <p class="item-preco-unit">Unitário: ${formatarMoeda(preco)}</p>
           <p class="item-subtotal">Subtotal: <strong>${formatarMoeda(subtotal)}</strong></p>
         </div>
@@ -101,27 +78,26 @@ function renderizarCarrinho() {
   atualizarResumo(carrinho);
 }
 
-// Altera quantidade ou remove item usando delegação de eventos
-listaCarrinhoEl.addEventListener('click', (evento) => {
-  const botao = evento.target.closest('button');
+listaCarrinhoEl.addEventListener("click", (evento) => {
+  const botao = evento.target.closest("button");
   if (!botao) return;
 
   const acao = botao.dataset.acao;
   const index = Number(botao.dataset.index);
-  const carrinho = obterCarrinho();
+  const carrinho = lerCarrinho();
 
   if (!carrinho[index]) return;
 
-  if (acao === 'aumentar') {
+  if (acao === "aumentar") {
     carrinho[index].quantidade = (Number(carrinho[index].quantidade) || 1) + 1;
-  } else if (acao === 'diminuir') {
+  } else if (acao === "diminuir") {
     const qtdAtual = Number(carrinho[index].quantidade) || 1;
     if (qtdAtual > 1) {
       carrinho[index].quantidade = qtdAtual - 1;
     } else {
-      carrinho.splice(index, 1); // Remove se chegar a 0
+      carrinho.splice(index, 1);
     }
-  } else if (acao === 'remover') {
+  } else if (acao === "remover") {
     carrinho.splice(index, 1);
   }
 
@@ -129,12 +105,10 @@ listaCarrinhoEl.addEventListener('click', (evento) => {
   renderizarCarrinho();
 });
 
-// Impede navegação caso o botão esteja desabilitado
-btnIrPagamento.addEventListener('click', (evento) => {
-  if (btnIrPagamento.classList.contains('desabilitado')) {
+btnIrPagamento.addEventListener("click", (evento) => {
+  if (btnIrPagamento.classList.contains("desabilitado")) {
     evento.preventDefault();
   }
 });
 
-// Inicializa a tela ao carregar
-document.addEventListener('DOMContentLoaded', renderizarCarrinho);
+document.addEventListener("DOMContentLoaded", renderizarCarrinho);
