@@ -10,7 +10,7 @@
 
 <body>
   <header>
-    <a href="#" id="link-trocar-mercado">← Trocar mercado</a>
+    <a href="../index.html" id="link-trocar-mercado">← Trocar mercado</a>
 
     <div id="info-mercado">
       <h1 id="nome-mercado-selecionado">Mercado Rápido</h1>
@@ -23,72 +23,45 @@
   </header>
 
   <main>
-    <!-- ETAPA 1 e 2: escolher o bairro e depois o mercado -->
-    <section id="etapa-bairro" aria-label="Escolher mercado">
-      <div class="intro-bairro">
-        <h2>Onde você quer retirar?</h2>
-        <p>Escolha seu bairro para ver os mercados mais próximos.</p>
+    <section id="filtros-catalogo" aria-label="Busca e filtros">
+      <input
+        type="text"
+        id="input-busca-produto"
+        placeholder="Buscar produto..."
+        aria-label="Buscar produto"
+        autocomplete="off"
+      >
+
+      <div id="categorias-container" role="group" aria-label="Categorias">
+        <!-- Botões de categoria inseridos via JS -->
       </div>
 
-      <div class="card-escolha">
-        <h2>Escolher o mercado mais próximo</h2>
-        <label for="select-bairro">Em qual bairro você está?</label>
-        <select id="select-bairro">
-          <!-- Bairros preenchidos via JS -->
-        </select>
-      </div>
+      <div id="barra-resultados">
+        <p id="contador-resultados" aria-live="polite"></p>
 
-      <div id="secao-mercados" hidden>
-        <div class="cabecalho-lista">
-          <h2 id="titulo-mercados">Mercados</h2>
-          <p id="subtitulo-mercados"></p>
-        </div>
-        <div id="lista-mercados">
-          <!-- Cards dos mercados (via JS) -->
-        </div>
+        <label for="select-ordenacao" id="label-ordenacao">
+          Ordenar
+          <select id="select-ordenacao">
+            <option value="relevancia">Relevância</option>
+            <option value="menor-preco">Menor preço</option>
+            <option value="maior-preco">Maior preço</option>
+            <option value="nome">Nome (A–Z)</option>
+          </select>
+        </label>
       </div>
     </section>
 
-    <!-- ETAPA 3: catálogo de produtos (aparece depois de escolher o mercado) -->
-    <div id="etapa-catalogo" hidden>
-      <section id="filtros-catalogo" aria-label="Busca e filtros">
-        <input type="text" id="input-busca-produto" placeholder="Buscar produto..." aria-label="Buscar produto"
-          autocomplete="off">
+    <section id="lista-produtos" aria-label="Lista de produtos">
+      <!-- Cards dos produtos inseridos via JS -->
+    </section>
 
-        <div id="categorias-container" role="group" aria-label="Categorias">
-          <!-- Botões de categoria (ex: Todos, Bebidas, Mercearia) -->
-        </div>
-
-        <div id="barra-resultados">
-          <p id="contador-resultados" aria-live="polite"></p>
-
-          <label for="select-ordenacao" id="label-ordenacao">
-            Ordenar
-            <select id="select-ordenacao">
-              <option value="relevancia">Relevância</option>
-              <option value="menor-preco">Menor preço</option>
-              <option value="maior-preco">Maior preço</option>
-              <option value="nome">Nome (A–Z)</option>
-            </select>
-          </label>
-        </div>
-      </section>
-
-      <section id="lista-produtos" aria-label="Lista de produtos">
-        <!-- Os cards dos produtos serão inseridos aqui via JS -->
-      </section>
-
-      <!-- Estado vazio: aparece quando nenhuma busca/filtro retorna produtos -->
-      <section id="estado-vazio" hidden>
-        <h2>Nenhum produto encontrado</h2>
-        <p>Tente outro termo de busca ou escolha outra categoria.</p>
-        <button type="button" id="btn-limpar-filtros">Limpar filtros</button>
-      </section>
-    </div>
-
+    <section id="estado-vazio" hidden>
+      <h2>Nenhum produto encontrado</h2>
+      <p>Tente outro termo de busca ou escolha outra categoria.</p>
+      <button type="button" id="btn-limpar-filtros">Limpar filtros</button>
+    </section>
   </main>
 
-  <!-- Aviso rápido (ex: "Arroz adicionado ao carrinho") -->
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="../js/dados.js"></script>
