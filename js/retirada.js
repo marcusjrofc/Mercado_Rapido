@@ -1,52 +1,84 @@
-﻿// Tela de pagamento e retirada (Alexandre)
-// Combinar com Sergio (dados.js) e Michael (carrinho): nomes das chaves no localStorage
-// e o formato de cada item: { nome, preco, quantidade }.
-const CHAVE_CARRINHO = 'carrinho';
-const CHAVE_MERCADO = 'mercadoSelecionado';
+﻿/*
+ * RESPONSABILIDADE: Tela de pagamento e retirada (Alexandre)
+ * Depende de: js/dados.js
+ */
 
-const carrinho = JSON.parse(localStorage.getItem(CHAVE_CARRINHO)) || [];
-const mercado = JSON.parse(localStorage.getItem(CHAVE_MERCADO));
+function iniciarRetirada() {
+  const carrinho = lerCarrinho();
+  const mercado = lerMercadoSelecionado();
 
-const formatar = (valor) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const lista = document.getElementById("lista-itens");
+  const valorTotalEl = document.getElementById("valor-total");
+  const nomeMercadoEl = document.getElementById("nome-mercado");
+  const formPagamento = document.getElementById("form-pagamento");
+  const botaoConfirmar = formPagamento.querySelector('button[type="submit"]');
+  const erro = document.getElementById("erro");
 
-// 1. Mostrar o resumo do pedido
-const lista = document.getElementById('lista-itens');
-carrinho.forEach((item) => {
-  const li = document.createElement('li');
-  li.textContent = `${item.quantidade}x ${item.nome}`; // textContent evita injetar HTML
-  const preco = document.createElement('span');
-  preco.textContent = formatar(item.preco * item.quantidade);
-  li.appendChild(preco);
-  lista.appendChild(li);
-});
-
-const total = carrinho.reduce((soma, item) => soma + item.preco * item.quantidade, 0);
-document.getElementById('valor-total').textContent = formatar(total);
-if (mercado) document.getElementById('nome-mercado').textContent = mercado.nome;
-
-const erro = document.getElementById('erro');
-if (carrinho.length === 0) {
-  lista.innerHTML = '<li>Seu carrinho está vazio.</li>';
-  document.querySelector('#form-pagamento button').disabled = true;
-}
-
-// 2. Confirmar: validar pagamento, gerar código e limpar o carrinho
-document.getElementById('form-pagamento').addEventListener('submit', (evento) => {
-  evento.preventDefault();
-  const pagamento = document.querySelector('input[name="pagamento"]:checked');
-  if (!pagamento) {
-    erro.textContent = 'Escolha uma forma de pagamento.';
-    return;
+  // 1. Mostrar o resumo do pedido
+  if (mercado) {
+    const detalhes = [mercado.nome, mercado.endereco].filter(Boolean).join(" · ");
+    nomeMercadoEl.textContent = detalhes;
   }
 
-  // shortcut: código aleatório só no navegador, pode repetir; num sistema real viria do servidor
-  const codigo = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, '0');
+  if (carrinho.length === 0) {
+    lista.innerHTML = "<li>Seu carrinho está vazio.</li>";
+    botaoConfirmar.disabled = true;
+  } else {
+    carrinho.forEach((item) => {
+      const precoUnit = Number(item.preco) || 0;
+      const qtd = Number(item.quantidade) || 1;
 
-  document.getElementById('codigo-retirada').textContent = codigo;
-  document.getElementById('info-pagamento').textContent =
-    `Pagamento: ${pagamento.value} · Total: ${formatar(total)}`;
-  localStorage.removeItem(CHAVE_CARRINHO);
+      const li = document.createElement("li");
 
-  document.getElementById('etapa-pagamento').hidden = true;
-  document.getElementById('etapa-codigo').hidden = false;
-});
+      const nomeSpan = document.createElement("span");
+      nomeSpan.textContent = `${qtd}x ${item.nome}`;
+
+      const precoSpan = document.createElement("span");
+      precoSpan.textContent = formatarMoeda(precoUnit * qtd);
+
+      li.appendChild(nomeSpan);
+      li.appendChild(precoSpan);
+      lista.appendChild(li);
+    });
+  }
+
+  const total = calcularTotalCarrinho();
+  valorTotalEl.textContent = formatarMoeda(total);
+
+  // Limpa mensagem de erro assim que o usuário escolhe um pagamento
+  formPagamento.addEventListener("change", () => {
+    erro.textContent = "";
+  });
+
+  // 2. Confirmar: validar pagamento, gerar código e limpar o carrinho
+  formPagamento.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    if (carrinho.length === 0) return;
+
+    const pagamento = document.querySelector('input[name="pagamento"]:checked');
+    if (!pagamento) {
+      erro.textContent = "Escolha uma forma de pagamento.";
+      return;
+    }
+
+    const codigo = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, "0");
+
+    document.getElementById("codigo-retirada").textContent = codigo;
+    document.getElementById("info-pagamento").textContent =
+      `Pagamento: ${pagamento.value} · Total: ${formatarMoeda(total)}`;
+
+    const infoRetiradaEl = document.getElementById("info-retirada");
+    if (mercado && infoRetiradaEl) {
+      const tempo = mercado.tempoRetirada ? ` · Pronto em ~${mercado.tempoRetirada} min` : "";
+      infoRetiradaEl.textContent = `Retirar em: ${mercado.nome} (${mercado.endereco})${tempo}`;
+    }
+
+    limparCarrinho();
+
+    document.getElementById("etapa-pagamento").hidden = true;
+    document.getElementById("etapa-codigo").hidden = false;
+  });
+}
+
+document.addEventListener("DOMContentLoaded", iniciarRetirada);
