@@ -990,9 +990,168 @@ main:has(#itens-carrinho) {
   cursor: not-allowed;
 }
 
+/* =========================================================
+   5. PAGAMENTO E RETIRADA
+   ========================================================= */
+
+header.topo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--verde-escuro);
+  color: #fff;
+}
+
+header.topo h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+header.topo .voltar {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.retirada {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.retirada .card {
+  background: var(--cor-card, #fff);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.retirada .card h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.retirada .mercado {
+  color: var(--texto-suave);
+  margin: -4px 0 12px;
+  font-size: 0.92rem;
+}
+
+.retirada .lista-itens {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.retirada .lista-itens li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--cor-borda, #e5e7eb);
+}
+
+.retirada .total {
+  text-align: right;
+  font-size: 1.1rem;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.retirada .total strong {
+  color: var(--cor-primaria, #16a34a);
+}
+
+.retirada fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.retirada legend {
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.retirada .opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 2px solid var(--cor-borda, #e5e7eb);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.retirada .opcao:has(input:checked) {
+  border-color: var(--cor-primaria, #16a34a);
+  background: var(--cor-primaria-clara, #ecfdf3);
+}
+
+.retirada .opcao input {
+  accent-color: var(--cor-primaria, #16a34a);
+}
+
+.retirada .erro {
+  color: var(--cor-erro, #dc2626);
+  min-height: 1.2em;
+  margin: 8px 0;
+}
+
+.retirada .botao {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--cor-primaria, #16a34a);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.retirada .botao:hover {
+  filter: brightness(0.92);
+}
+
+.retirada .botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.retirada .codigo-card {
+  text-align: center;
+}
+
+.retirada .codigo {
+  font-size: 2.5rem;
+  font-weight: bold;
+  letter-spacing: 6px;
+  color: var(--cor-primaria, #16a34a);
+  background: var(--cor-primaria-clara, #ecfdf3);
+  border: 2px dashed var(--cor-primaria, #16a34a);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.retirada .info {
+  color: var(--cor-texto-suave, #6b7280);
+  margin: 8px 0;
+}
 
 /* ============================================
-   5. RESPONSIVIDADE
+   6. RESPONSIVIDADE
    ============================================ */
 @media (max-width: 640px) {
   header:has(#info-mercado) {
@@ -1026,7 +1185,7 @@ main:has(#itens-carrinho) {
 }
 
 @media (max-width: 600px) {
-  header:not(:has(#info-mercado)) {
+  header:not(:has(#info-mercado)):not(.topo) {
     flex-direction: column;
     align-items: flex-start;
   }
