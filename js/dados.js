@@ -123,6 +123,7 @@ function lerMercadoSelecionado() {
     try {
         const salvo = JSON.parse(localStorage.getItem(CHAVE_MERCADO));
         if (!salvo || !salvo.id) return null;
+        return buscarMercado(salvo.id) || null;
     } catch {
         return null;
     }
@@ -130,9 +131,18 @@ function lerMercadoSelecionado() {
 // CARRINHO
 function lerCarrinho() {
     try {
-        localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
+        const dados = JSON.parse(localStorage.getItem(CHAVE_CARRINHO));
+        return Array.isArray(dados) ? dados : [];
     } catch (erro) {
-        console.error("Erro ao salvar carrinho:", erro);
+        return [];
+    }
+}
+
+function salvarCarrinho(carrinho){
+    try{
+        localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
+    }catch (erro){
+        console.error("Erro ao salvar o carrinho.");
     }
     atualizarContadorCarrinho();
 }
@@ -166,7 +176,7 @@ function calcularTotalCarrinho() {
 }
 
 function atualizarContadorCarrinho() {
-    const el = document.getElementById("contado-carrinho");
+    const el = document.getElementById("contador-carrinho");
     if (!el) return;
     const total = lerCarrinho().reduce((soma, item) => soma + (Number(item.quantidade) || 1), 0);
     el.textContent = total;
