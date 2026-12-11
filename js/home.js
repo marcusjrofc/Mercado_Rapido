@@ -54,7 +54,7 @@ function renderizarMercados(lista) {
 
     card.addEventListener("click", () => selecionarMercado(mercado));
     card.addEventListener("keydown", (evento) => {
-        if(evento.key === "Enter" || evento.key === ""){
+        if(evento.key === "Enter" || evento.key === " "){
             evento.preventDefault();
             selecionarMercado(mercado);
         }
